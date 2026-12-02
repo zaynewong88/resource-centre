@@ -1,7 +1,6 @@
 # ============================================================
 # Resource Centre System
 # ============================================================
-
 c = [
     ["C001", "Nikon COOLPIX L32", "Yes", ""],
     ["C002", "Canon PowerShot A4000 IS", "Yes", ""],
@@ -14,9 +13,17 @@ l = [
 ]
 
 
+def count_available(items):
+    count = 0
+    for item in items:
+        if item[2] == "Yes":
+            count = count + 1
+    return count
+
+
 def menu():
     x = -1
-    # valid choices are 0 to 4 (0 = Quit)
+    # valid choices are 0 to 5 (0 = Quit)
     while not 0 <= x <= 5:
         print("\n==============================================")
         print("RESOURCE CENTRE SYSTEM:")
@@ -24,6 +31,7 @@ def menu():
         print("2. Display available items")
         print("3. Loan item")
         print("4. Return item")
+        print("5. Show how many items are available")
         print("0. Quit")
         x = int(input("Enter your choice >"))
         if not 0 <= x <= 5:
@@ -34,6 +42,7 @@ def menu():
 def go():
     x = menu()
     while x != 0:
+
 
         if x == 1:
             print("")
@@ -57,6 +66,7 @@ def go():
             else:
                 print("Invalid item type.")
 
+
         elif x == 2:
             print("")
             print("==============================================")
@@ -68,6 +78,7 @@ def go():
             for i in l:
                 if i[2] == "Yes":
                     print(i[0], i[1])
+
 
         elif x == 3:
             print("")
@@ -105,6 +116,7 @@ def go():
             else:
                 print("Invalid item type.")
 
+
         elif x == 4:
             print("")
             print("==============================================")
@@ -131,10 +143,22 @@ def go():
             else:
                 print("Invalid item type.")
 
+
+        elif x == 5:
+            print("")
+            print("==============================================")
+            print("Available items count")
+            print("==============================================")
+            print("Cameras available:", count_available(c))
+            print("Laptops available:", count_available(l))
+
+
         else:
             print("Invalid choice.")
 
+
         x = menu()
+
 
     print("Good bye.")
 
